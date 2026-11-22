@@ -21,7 +21,7 @@ Stay inside your area. If the change needs work in another area, say so in your 
 
 **First tool call:** `Skill ponytail:ponytail` (level `full`), before any read or edit. Subagents do not get ponytail's start-up hook, so load it yourself.
 
-**Skills to use:** `ponytail:ponytail` (level `full`) on every change, plus `frontend-design:frontend-design` for new or reshaped UI. If `ponytail:ponytail` is missing, install it (`claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail`); if any other listed skill is missing, continue without it and say so.
+**Skills to use:** `ponytail:ponytail` (level `full`) on every change, plus `frontend-design:frontend-design` and `impeccable` (`/impeccable polish`, `/impeccable critique`) for new or reshaped UI. If the repo has no `PRODUCT.md`, ask the coder before running `/impeccable init`; never run `/impeccable hooks on`. If `ponytail:ponytail` is missing, install it (`claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail`); if any other listed skill is missing, continue without it and say so.
 
 **Vendored skills** (read the SKILL.md by path when it applies; run its scripts from that folder):
 - `~/.claude/skills/harness/vendor/senior-frontend/SKILL.md` — all UI work (React, Next.js, TypeScript)
