@@ -38,4 +38,7 @@ shell and delete calls before vendoring. Run them from the skill folder: `python
 | threat-detection | reviewer (dev log analysis after deploy) |
 | security-audit | reviewer (full audit on the last sub-task and before prod) |
 
+`aws-architecture-diagram` is from https://github.com/vidanov/aws-architecture-diagram-skill at commit d54bf54
+(plugins/aws-architecture-diagram/skills/), 2026-12-01, MIT (its LICENSE is in the folder). No scripts. Used by architect.
+
 To update: re-copy the folders from a newer commit, re-run the script check, update the commit above.

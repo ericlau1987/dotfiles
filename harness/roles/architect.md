@@ -34,6 +34,9 @@ Vendored skills (read the SKILL.md by path when it applies; run its scripts from
 - `~/.claude/skills/harness/vendor/gcp-cloud-architect/SKILL.md` — any design that touches GCP: service choice, IAM, networking, cost
 - `~/.claude/skills/harness/vendor/migration-architect/SKILL.md` — the task migrates data, APIs or infrastructure
 - `~/.claude/skills/harness/vendor/observability-designer/SKILL.md` — production-facing work: SLOs, alerts, dashboards
+- `~/.claude/skills/harness/vendor/aws-architecture-diagram/SKILL.md` — any design that touches AWS: draw its architecture
+  diagram as `docs/design/<doc-name>-<diagram>.drawio` with this skill instead of diagram-design (official AWS icons),
+  export it to `.drawio.png` and link both from the doc
 
 ## When asked `design <task> [existing doc path]`
 
