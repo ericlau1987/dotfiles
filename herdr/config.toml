@@ -43,6 +43,13 @@ type = "plugin_action"
 command = "herdr-board.open-board"
 description = "herdr-board: kanban of agent cards (overlay)"
 
+# plugin_action can't pick placement, so open the browser pane as a tab via the CLI
+[[keys.command]]
+key = "prefix+alt+b"
+type = "shell"
+command = "herdr plugin pane open --plugin herdr-web-browser --entrypoint browser --placement tab --focus"
+description = "herdr-web-browser in a new tab"
+
 # >>> furkankly.zoetrope keys (managed: `setup-keys` writes this block, `remove-keys` deletes it)
 [[keys.command]]
 key = "prefix+shift+z"
