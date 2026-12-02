@@ -129,7 +129,7 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    The coder hands each area to a `coder-<area>` Claude Code subagent (no extra panes) and resumes the same subagent for later rounds.
    Keep the same coder and reviewer for the whole task so they remember earlier rounds.
    The pr agent is the only one that commits, pushes and opens PRs.
-3. **Tester.** In the `tester` tab root pane start `<p>-tester` (browser QA uses `terminal-browser`; `--chrome` is the fallback):
+3. **Tester.** In the `tester` tab root pane start `<p>-tester` with Chrome control, so it can run browser QA:
    `herdr agent start <p>-tester --kind claude --pane <pane> -- --chrome`. Then prompt (`roles/tester.md`):
    `Read ~/.claude/skills/harness/roles/tester.md and follow it. Prefix <p>. ready <repo path>`. Wait for `TEST READY`.
    Keep the same tester for the whole task.
