@@ -37,11 +37,11 @@ type = "plugin_action"
 command = "chmarax.gitview.toggle-tab"
 description = "gitview: changed files + diff in its own tab"
 
-# plugin_action can't pick placement, so open the browser pane as a tab via the CLI
+# the plugin's own pane is a status page; the live view is `view --own-tab` (what herdr desktop's + menu runs)
 [[keys.command]]
 key = "prefix+shift+b"
 type = "shell"
-command = "herdr plugin pane open --plugin herdr-web-browser --entrypoint browser --placement tab --focus"
+command = "p=$(herdr tab create --label browser --cwd \"$HOME\" --focus | jq -r .result.root_pane.pane_id) && herdr pane run \"$p\" 'exec herdr-web-browser view --own-tab'"
 description = "herdr-web-browser in a new tab"
 
 # >>> furkankly.zoetrope keys (managed: `setup-keys` writes this block, `remove-keys` deletes it)
