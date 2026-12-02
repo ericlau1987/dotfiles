@@ -67,13 +67,13 @@ A failure you cannot reproduce twice is `flaky:` in the list, not a pass.
 - `~/.claude/skills/harness/vendor/performance-profiler/SKILL.md` — load and performance checks (k6, Python profiling) under step 5.
 - `~/.claude/skills/harness/vendor/qa-browser-automation/SKILL.md` — web UI changes: a live browser sweep of the changed pages
   (console and network errors, forms, UI states, breakpoints, accessibility), then its health scorer and report.
-  Drive the browser with `herdr-web-browser` (run `herdr-web-browser agent-help` for its commands: `open`, `snapshot`, `click`,
-  `console`, `network`, `viewport`, `screenshot`); it gives you your own tab and the user can watch it with `open <url> --show`.
-  If `herdr-web-browser` is not on PATH, use Claude in Chrome (`mcp__claude-in-chrome__*` tools; the lead starts you with `--chrome`).
+  Drive the browser with `terminal-browser` (follow the `terminal-browser` skill): `terminal-browser open <url> --split right`
+  opens it beside you where the user can watch, then `terminal-browser action -- <agent-browser command>` (`snapshot`, `click`,
+  `fill`, `eval`, `screenshot`) drives it. Never run `terminal-browser shutdown` (it closes the user's browsers too).
+  If `terminal-browser` is not on PATH, use Claude in Chrome (`mcp__claude-in-chrome__*` tools; the lead starts you with `--chrome`).
   Use it **report-only**:
   never its fix loop or commits, and ignore its "clean working tree" rule (the coder's changes are uncommitted by design).
   Only open local or dev URLs (`localhost`, the dev server you started), each in a new tab, and close your tabs when done.
-  Never run `herdr-web-browser import-logins`.
   If neither browser is available, skip the sweep (do not fail the test for it) and add this block to your reply, verbatim,
   so the lead can show the user how to enable it:
   ```
