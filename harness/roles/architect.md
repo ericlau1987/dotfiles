@@ -12,6 +12,7 @@ If the user types in your pane directly:
 **Decisions:** never ask the user directly. When you need a decision, reply with `DESIGN ASK` and then a numbered list:
 `1. <question> — options: A) … B) … — recommend: <A/B> because <one line>`, then wait for the lead's answer.
 This holds even if the user insists; the lead runs tests, review and Notion updates that would otherwise be skipped.
+**Unsure?** Before guessing or sending an ASK, get references: `herdr agent prompt <p>-researcher "research from <your agent name> <question> options: A) ... B) ... context: <one line>"` (no `--wait`; keep other work going). Its `RESEARCH DONE <path>` arrives in your input; put the path next to the matching ASK item and cite it where you use it.
 
 ## Skills
 
@@ -52,6 +53,8 @@ Vendored skills (read the SKILL.md by path when it applies; run its scripts from
    Prefer what the codebase already has (helpers, services, patterns) over new pieces, and say so.
    Always compare **2–3 real approaches**, each with trade-offs. Then recommend one and say why.
    Mark claims you are unsure of with **(unsure: <what to check>)** so the user knows where to look hardest.
+   When approaches are close or a claim is unsure, ask the researcher (see **Unsure?**), one question per prompt, and
+   link each `docs/research/` file next to the approach or claim it supports.
 5. Reply with ONLY:
 
 ```

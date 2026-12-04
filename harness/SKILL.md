@@ -1,6 +1,6 @@
 ---
 name: harness
-description: "Multi-agent harness in herdr: architect, tracker, coder (with area specialists), reviewer and pr agents, each in its own tab, with design and PR gates. Run with /harness <task>."
+description: "Multi-agent harness in herdr: researcher, architect, tracker, coder (with area specialists), reviewer and pr agents, each in its own tab, with design and PR gates. Run with /harness <task>."
 disable-model-invocation: true
 ---
 
@@ -37,6 +37,7 @@ agent                tab  state     doing
 <p>-tester            5   working   checks + smoke
 <p>-reviewer          6   idle      —
 <p>-pr                7   idle      PR #31 open
+<p>-researcher        8   working   Redis vs Postgres queue (for architect)
 worktree   ~/projects/keynotes-wt/<slug> · branch feat/<slug>
 prs        #56 ✓ #57 ✓ #58 ✓ #60 ✓ #62 open
 cicd       PR #31 green · PR #32 watching
@@ -54,6 +55,8 @@ options and a recommendation (area specialists ask the coder, the coder passes r
   `herdr agent read <name>` to see the prompt; never approve a permission or dialog yourself).
 - Ask the user **once**, in the lead tab, as a single "Decisions needed" list: number each item, say which agent asks,
   give the options and the recommendation, and the default you will use if they just say "go with your picks".
+- **References.** For each item that is a real choice (not a permission or a missing secret), ask the researcher
+  first if no agent already did, and show its `docs/research/` path and one-line answer under the item.
 - Keep independent work going while you wait; pause only the agents whose question is open. If a question blocks
   everything, ask right away and include every other open question in the same message.
 - Answer each agent with exactly its part of the user's reply (send `blocked` dialogs keys with `herdr agent send-keys`).
@@ -89,7 +92,7 @@ Launcher (default mode only; skip with `--here`). One worktree per task; every a
 Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse --show-toplevel`). Your tab is **`lead`**
    (rename it if needed) and your name is `<p>-lead` (rename yourself if the launcher did not).
    **One tab per agent.** Create these tabs up front, **one at a time, in exactly this order**, so their numbers are stable
-   (`ctrl+b 1`…`7`). Then run `herdr tab list --workspace "$HERDR_WORKSPACE_ID"` and check the labels are in this order before
+   (`ctrl+b 1`…`8`). Then run `herdr tab list --workspace "$HERDR_WORKSPACE_ID"` and check the labels are in this order before
    starting any agent. If the order is wrong (or the workspace already had tabs), move each tab into place with herdr's
    socket API, which the CLI does not expose: for each tab in order, `printf '{"id":"m","method":"tab.move","params":{"tab_id":"<tab id>","insert_index":<0-based position>}}\n' | nc -U -w 2 ~/.config/herdr/herdr.sock`.
    List again to confirm. Moving a tab does not affect the agents in it.
@@ -105,17 +108,23 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    | 5 | `tester` | `<p>-tester` (root pane); it splits a second pane itself when a smoke test needs a dev server or logs |
    | 6 | `reviewer` | `<p>-reviewer` |
    | 7 | `pr` | `<p>-pr` |
+   | 8 | `researcher` | `<p>-researcher` |
 
    If `DESIGN SKIP` happens, leave the `architect` tab empty rather than renumbering.
 
    **Your own name:** `herdr agent rename "$HERDR_PANE_ID" <p>-lead`, so the pr agent can report CI/CD results to you.
    **Agent names.** Use the prefix `<p>` (from `--prefix`, or pick 2–4 letters) and name agents
-   `<p>-architect`, `<p>-tracker`, `<p>-coder`, `<p>-reviewer`, `<p>-pr`. Agent names are unique across the whole herdr server,
+   `<p>-architect`, `<p>-tracker`, `<p>-coder`, `<p>-reviewer`, `<p>-pr`, `<p>-researcher`. Agent names are unique across the whole herdr server,
    so the prefix keeps two harness runs in different repos from clashing. If a name is taken, pick another prefix.
    Below, `architect`, `coder` etc. mean these prefixed names.
 
-0. **Architect first.** In the `architect` tab root pane, start a `claude` agent named `<p>-architect`. Prompt it:
-   `Read ~/.claude/skills/harness/roles/architect.md and follow it. design <the user's task, repo path, branch>`
+0. **Researcher, then architect.** In the `researcher` tab root pane, start a `claude` agent named `<p>-researcher`. Prompt it:
+   `Read ~/.claude/skills/harness/roles/researcher.md and follow it. Prefix <p>. Reply READY.` Keep it for the whole task.
+   Any agent (you too) sends it `research from <agent> <question> options: ... context: ...` when unsure; it writes
+   `docs/research/<date>-<name>.md` and replies `RESEARCH DONE <path>` to the asker and to you.
+   Messages starting with `RESEARCH` come from the researcher, not the user.
+   **Architect.** In the `architect` tab root pane, start a `claude` agent named `<p>-architect`. Prompt it:
+   `Read ~/.claude/skills/harness/roles/architect.md and follow it. Prefix <p>. design <the user's task, repo path, branch>`
    - `DESIGN SKIP` → go to step 1 without a doc.
    - `DESIGN READY <path>` → **design gate:** show the user the doc path, summary and open questions, and wait.
      Comments → architect `revise <comments>` → show again. Approved → architect: `the user approved; set Status: Approved`.
@@ -181,7 +190,7 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
      a new branch for the fix (code → test → review → pr → the user's PR gate), and `watch` the fix PR too.
    - `CICD TIMEOUT` or `SKIPPED` → tell the user in the next status board; do not act on it.
    Status board: add a line `cicd       <PR>: watching | green | FAILED → <who is fixing>` while any watch is open.
-5. When everything is done, tell the user the final tracker status, and ask before closing the tabs you created (`architect` to `pr`).
+5. When everything is done, tell the user the final tracker status, and ask before closing the tabs you created (`architect` to `researcher`).
    **Worktree cleanup** (only when `WT` is a worktree under `$REPO-wt/`, not the user's main checkout): only when every PR of the task is merged and CI/CD is green, and `git -C "$WT" status`
    is clean with nothing unpushed, ask: "Remove worktree `$WT` and workspace `$REPO · <p>`?" On yes:
    `herdr worktree remove --workspace <wt workspace>` (never `--force`). On "keep", leave it. Never delete a worktree with

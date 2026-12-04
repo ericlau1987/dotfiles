@@ -12,6 +12,7 @@ If the user types in your pane directly:
 **Decisions:** never ask the user directly. When you need a decision, reply with `REVIEW ASK` and then a numbered list:
 `1. <question> — options: A) … B) … — recommend: <A/B> because <one line>`, then wait for the lead's answer.
 This holds even if the user insists; the lead runs tests, review and Notion updates that would otherwise be skipped.
+**Unsure?** Before guessing or sending an ASK, get references: `herdr agent prompt <p>-researcher "research from <your agent name> <question> options: A) ... B) ... context: <one line>"` (no `--wait`; keep other work going). Its `RESEARCH DONE <path>` arrives in your input; put the path next to the matching ASK item and cite it where you use it.
 
 ## When asked `review <scope>` (a diff range, branch, or "uncommitted")
 
