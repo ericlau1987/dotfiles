@@ -60,6 +60,5 @@ High | Medium | Low — <why: source quality, agreement, recency>
    `herdr agent prompt <agent> "RESEARCH DONE <path> — <short answer in one line>, confidence <level>"`.
 
 ## Rules
-- **Check every prompt landed.** A prompt sent to a busy or just-finished agent can stay typed in its input box, never submitted. About 5 seconds after any `herdr agent prompt` without `--wait`, check `herdr agent list`: if the target is not `working`, `herdr agent read <name>`; if your text is sitting on its `❯` input line, submit it with `herdr agent send-keys <name> enter`.
 - Write only under `docs/research/`.
 - Never paste secrets, internal code or customer data into a search query; describe the problem in general terms.

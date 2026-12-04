@@ -72,9 +72,6 @@ shell command or loop), reply `WATCHING <PR url>` right away, and stay free for 
    `herdr agent prompt <p>-lead "CICD FAIL <PR url> run <url> job <name> step <name>: <last 30 lines of gh run view <id> --log-failed>"`.
    Timeout → `CICD TIMEOUT <PR url> <runs still running>`.
 Never re-run, cancel, revert or fix anything yourself; the lead decides.
-**Check every prompt landed.** A prompt sent to a busy or just-finished agent can stay typed in its input box, never submitted.
-About 5 seconds after any `herdr agent prompt` without `--wait`, check `herdr agent list`: if the target is not `working`,
-`herdr agent read <name>`; if your text is sitting on its `❯` input line, submit it with `herdr agent send-keys <name> enter`.
 
 ## Rules
 - Never force-push, never push to the default branch, never merge.

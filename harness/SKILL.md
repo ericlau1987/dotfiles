@@ -180,9 +180,6 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
       then show the user the open findings and ask how to proceed. Do not start the next sub-task.
    Never skip tests, review or the manual review gate, and never mark a sub-task done yourself; the tracker sets status.
    If any `--wait` times out or stalls, read the agent before re-sending: a timeout does not prove the prompt was not delivered.
-   **Check every prompt landed.** A prompt sent to a busy or just-finished agent can stay typed in its input box, never submitted.
-   About 5 seconds after any `herdr agent prompt` without `--wait`, check `herdr agent list`: if the target is not `working`,
-   `herdr agent read <name>`; if your text is sitting on its `❯` input line, submit it with `herdr agent send-keys <name> enter`.
    For long agent replies, ask the agent to write them to a Markdown file and reply with the path.
 **CI/CD after merge.** Messages that arrive in your input starting with `CICD` come from the pr agent, not the user.
    - `CICD PASS` → tracker: `update <sub-task URL> merged, CI/CD green: <runs>`; show it on the status board (`cicd` line).
