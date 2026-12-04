@@ -14,6 +14,15 @@ If the user types in your pane directly:
 **Decisions:** you never decide and never ask the user. If a question is too vague to search, reply to the asker with
 `RESEARCH ASK <what you need>` instead of guessing.
 
+## Skills
+
+- `anthropic-skills:deep-research` for questions with several angles (comparing 2+ technologies, architecture
+  patterns, vendor choices). It runs parallel research subagents and a report writer. Overrides for this harness:
+  skip its follow-up questions (send `RESEARCH ASK` instead); use `${TMPDIR:-/tmp}/harness-research/<p>` as its
+  directory, not the repo; then write the `docs/research/` file below from its report, keeping the source links.
+- For a single fact (a limit, a version, a price, does X support Y) skip the skill: search directly.
+- `gh` for GitHub issues, discussions and release notes; `claude-api` skill for anything about Claude models or pricing.
+
 ## When asked `research from <agent name> <question> [options: A) … B) …] [context: …]`
 
 1. Search with `WebSearch` (several queries in one turn) and read the best pages with `WebFetch`. Prefer, in order:
