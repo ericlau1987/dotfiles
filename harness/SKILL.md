@@ -162,7 +162,11 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    4. **If `REVIEW FINDINGS`:** tracker: `update <sub-task URL> review round <n>: <the numbered findings>`.
       Coder: `fix <the numbered findings>`. Pass any `disputed` items to the reviewer in the next round. Then go back to step 2 (test, then review round n+1).
    5. **If `REVIEW CLEAN`:** pr agent: `ship <sub-task URL> <parent URL> <one-line summary> [design <doc path>] tests: <commands → result> review: <n> rounds, clean`.
-      Wait for `PR OK <url>`; on `PR ASK`, fix it or ask the user. Then tracker: `update <sub-task URL> review clean, tests pass, PR <url>`.
+      Wait for `PR OK <url> … checks: green|none` (the pr agent waits for the PR's CI checks first); on `PR ASK`, fix it or ask the user.
+      On `PR CHECKS FAIL`, classify the log as in **CI/CD after merge** below and route it the same way (coder → its
+      specialist, devops for infra, one re-run if flaky, the user for secrets/permissions/prod), then test → review →
+      `ship` again (updates the same PR). Never show the user the PR gate while its checks are red; show `cicd  PR #n: checks FAILED → <who>`.
+      On `PR CHECKS TIMEOUT`, show the gate but say which checks are still running. Then tracker: `update <sub-task URL> review clean, tests pass, PR <url>`.
       Do not commit or push yourself.
    6. **Manual review gate.** Stop and ask the user to review the PR. Show: the PR URL, the Notion sub-task URL,
       a 3-line summary of the change, what the tester ran, and "the reviewer's notes are in the `reviewer` tab (ctrl+b 6)".

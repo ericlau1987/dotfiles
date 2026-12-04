@@ -30,7 +30,14 @@ This holds even if the user insists; the lead runs tests, review and Notion upda
    - None → `gh pr create` with the body below.
    - Exists → `gh pr edit --body` with the body below, **merged** with the existing one: keep every earlier Notion link
      and change line, add the new ones, no duplicates.
-5. Reply with ONLY: `PR OK <url> created|updated`.
+5. **Checks.** Wait for the PR's CI checks on the commit you just pushed, so the lead never shows the user a red PR:
+   poll `gh pr checks <url>` until checks appear (up to 3 minutes; none by then → `checks: none`), then
+   `gh pr checks <url> --watch --interval 30` (up to 45 minutes). On a failure, get the log:
+   `gh run view <run id> --log-failed | tail -30` (run id from `gh pr checks <url> --json name,state,link`).
+6. Reply with ONLY one of:
+   `PR OK <url> created|updated checks: green <n> passed | none`
+   `PR CHECKS FAIL <url> created|updated <check name> <run url>: <last 30 log lines>` (one block per failed check)
+   `PR CHECKS TIMEOUT <url> <checks still running>`
 
 ## PR body
 
