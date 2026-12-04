@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# gh that picks the GitHub account from the repo's git config (`github.user`), so each org's repos
+# use their own account and nothing ever needs `gh auth switch` (which changes it for every agent).
+# Set the account per org in the includeIf gitconfig (~/.gitconfig-intentiv etc.) or per repo.
+# An explicit GH_TOKEN wins; no `github.user` → gh's active account, as before.
+REAL=/opt/homebrew/bin/gh
+if [ -z "${GH_TOKEN:-}" ] && u=$(git config --get github.user 2>/dev/null) && [ -n "$u" ]; then
+  GH_TOKEN=$("$REAL" auth token --user "$u" 2>/dev/null) && export GH_TOKEN
+fi
+exec "$REAL" "$@"

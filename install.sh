@@ -18,6 +18,7 @@ link claude/CLAUDE.md   ~/.claude/CLAUDE.md
 link herdr/plugins/hhdebb.herdr-radar.toml ~/.config/herdr/plugins/config/hhdebb.herdr-radar/config.toml
 link herdr/plugins/persiyanov.reviewr.toml ~/.config/herdr/plugins/config/persiyanov.reviewr/config.toml
 link harness/agents     ~/.claude/agents
+link bin/gh             ~/bin/gh   # per-repo GitHub account via `git config github.user`
 
 if command -v claude >/dev/null; then
   claude plugin list 2>/dev/null | grep -q engineering@knowledge-work-plugins || {
