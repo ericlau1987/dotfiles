@@ -162,7 +162,9 @@ flowchart TD
     TEST -->|pass| RV{"LEAD → reviewer<br/>/code-review high"}
     RV -->|FINDINGS| FIXR["LEAD → tracker: log round<br/>LEAD → coder: fix"] --> TEST
     RV -->|CLEAN| SHIP["LEAD → pr: ship<br/>branch · commit · push · PR with Notion links"]
-    SHIP --> TL["LEAD → tracker: PR field<br/>status → Review"]
+    SHIP --> CHK{"pr waits for<br/>PR CI checks"}
+    CHK -->|red| FIXC["LEAD reads the log, routes it<br/>coder · devops · one re-run · you"] --> TEST
+    CHK -->|green / none| TL["LEAD → tracker: PR field<br/>status → Review"]
     TL --> PG{{"⏸ You: PR gate"}}
     PG -->|changes| FIXP["LEAD → tracker: log comments<br/>LEAD → coder: fix"] --> TEST
   end
@@ -192,6 +194,11 @@ rl-researcher         8   working   Redis vs Postgres queue (for architect)
 prs        #31 ✓ #32 open
 decisions  none
 next       tester result, then review</pre></div>
+  </section>
+
+  <section>
+    <h2>PR checks before your gate</h2>
+    <p>After every <code>ship</code> (new PR or update), the pr agent waits for the PR's CI checks (up to 45 minutes) and replies <code>PR OK … checks: green</code>, <code>PR CHECKS FAIL</code> with the failing log, or <code>PR CHECKS TIMEOUT</code>. On a failure the lead routes it like a post-merge failure (below) and the fix goes test → review → ship again. You never get a PR gate while checks are red.</p>
   </section>
 
   <section>
@@ -225,14 +232,14 @@ next       tester result, then review</pre></div>
           <tr><td>coder</td><td>Code, fixes, tests. Hands every area to its own <code>coder-&lt;area&gt;</code> subagent, resumed across rounds and visible in zoetrope: backend, frontend, database, devops (devops owns all infra: Terraform for GCP and Cloudflare, CI, containers)</td><td>testing-strategy, debug</td><td>Commits, pushes</td></tr>
           <tr><td>tester</td><td>Runs the CI checks, acceptance and smoke tests; replies TEST PASS or TEST FAIL</td><td>testing-strategy, api-test-suite-builder, playwright-pro, performance-profiler, qa-browser-automation, data-quality-auditor</td><td>Fixes product code, commits</td></tr>
           <tr><td>reviewer</td><td>Replies REVIEW CLEAN or FINDINGS</td><td>code-review + security-review (built in), senior-security, ai-security, cloud-security, red-team, threat-detection, security-audit</td><td>Edits files</td></tr>
-          <tr><td>pr</td><td>Branch, commit, push, PR body with Notion links</td><td>deploy-checklist</td><td>Force-pushes, merges</td></tr>
+          <tr><td>pr</td><td>Branch, commit, push, PR body with Notion links; waits for the PR's CI checks; watches CI/CD after merge</td><td>deploy-checklist</td><td>Force-pushes, merges</td></tr>
           <tr><td>researcher</td><td>Web references for any agent or the lead; writes <code>docs/research/</code>, replies RESEARCH DONE</td><td>deep-research (multi-angle questions)</td><td>Decides, writes code</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <footer>Live page: https://claude.ai/artifact/CLW9mE2AZSM3ZagBQh2ojj · Source: <code>~/dotfiles/harness/</code> (SKILL.md and roles/*.md), github.com/ericlau1987/dotfiles at commit ba0449d.</footer>
+  <footer>Live page: https://claude.ai/artifact/CLW9mE2AZSM3ZagBQh2ojj · Source: <code>~/dotfiles/harness/</code> (SKILL.md and roles/*.md), github.com/ericlau1987/dotfiles at commit f3a2eb6.</footer>
 </main>
 
 <!-- mermaid renders natively on claude.ai; this loads it when the file is opened locally -->

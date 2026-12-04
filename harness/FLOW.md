@@ -110,7 +110,9 @@ flowchart TD
     TEST -->|pass| RV{"LEAD → reviewer<br/>/code-review high"}
     RV -->|FINDINGS| FIXR["LEAD → tracker: log round<br/>LEAD → coder: fix"] --> TEST
     RV -->|CLEAN| SHIP["LEAD → pr: ship<br/>branch · commit · push · PR with Notion links"]
-    SHIP --> TL["LEAD → tracker: PR field<br/>status → Review"]
+    SHIP --> CHK{"pr waits for<br/>PR CI checks"}
+    CHK -->|red| FIXC["LEAD reads the log, routes it<br/>coder · devops · one re-run · you"] --> TEST
+    CHK -->|green / none| TL["LEAD → tracker: PR field<br/>status → Review"]
     TL --> PG{{"⏸ You: PR gate"}}
     PG -->|changes| FIXP["LEAD → tracker: log comments<br/>LEAD → coder: fix"] --> TEST
   end
@@ -142,6 +144,12 @@ prs        #31 ✓ #32 open
 decisions  none
 next       tester result, then review
 ```
+
+## PR checks before your gate
+
+After every `ship` (new PR or update), the pr agent waits for the PR's CI checks (up to 45 min) and replies
+`PR OK … checks: green`, `PR CHECKS FAIL` with the failing log, or `PR CHECKS TIMEOUT`. On a failure the lead routes it
+like a post-merge failure (below) and the fix goes test → review → ship again. You never get a PR gate while checks are red.
 
 ## CI/CD after merge
 
@@ -175,7 +183,7 @@ so you decide with sources in front of you. Independent work keeps going while y
 | coder | Code, fixes, tests; hands every area to its own `coder-<area>` subagent (resumed across rounds, visible in zoetrope) (backend, frontend, database, devops) | testing-strategy, debug | Commits, pushes |
 | tester | Runs the CI checks, acceptance and smoke tests; replies `TEST PASS` or `TEST FAIL` | testing-strategy, api-test-suite-builder, playwright-pro, performance-profiler, qa-browser-automation, data-quality-auditor | Fixes product code, commits |
 | reviewer | Replies `REVIEW CLEAN` or `REVIEW FINDINGS` | code-review + security-review (built in), senior-security, ai-security, cloud-security, red-team, threat-detection, security-audit | Edits files |
-| pr | Branch, commit, push, PR body with Notion links | deploy-checklist | Force-pushes, merges |
+| pr | Branch, commit, push, PR body with Notion links; waits for the PR's CI checks; watches CI/CD after merge | deploy-checklist | Force-pushes, merges |
 | researcher | Web references for any agent or the lead; writes `docs/research/`, replies `RESEARCH DONE` | deep-research (multi-angle questions) | Decides, writes code |
 
 Role files: [roles/](roles/) · Coder subagents: [agents/](agents/)
