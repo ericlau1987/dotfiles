@@ -1,12 +1,12 @@
 # Harness agent flow
 
-How `/harness <task>` runs in herdr: one lead agent coordinates six helper agents, from design doc to an approved pull request for every sub-task.
+How `/harness <task>` runs in herdr: one lead agent coordinates seven helper agents, from design doc to an approved pull request for every sub-task.
 
 Live page: https://claude.ai/artifact/CLW9mE2AZSM3ZagBQh2ojj
 
 ## Who talks to whom
 
-Helpers never talk to each other, except the coder and the area specialists it starts. Every other message goes through the lead (`herdr agent prompt` / `herdr agent read`).
+Helpers never talk to each other, except the coder and the area specialists it starts, and any agent asking the researcher for references (it replies to the asker and the lead). Every other message goes through the lead (`herdr agent prompt` / `herdr agent read`).
 
 ```mermaid
 flowchart TB
@@ -19,6 +19,9 @@ flowchart TB
   LEAD --> REV["reviewer"] --> R[("reads diff")]
   LEAD --> PR["pr"] --> G[("GitHub PR")]
   LEAD --> TST["tester"] --> TT[("checks · acceptance · smoke")]
+  LEAD --> RES["researcher"] --> RR[("docs/research/")]
+  ARCH -.->|"unsure?"| RES
+  COD -.->|"unsure?"| RES
 ```
 
 ## Worktrees
@@ -52,6 +55,7 @@ One herdr workspace per repo, one tab per agent (herdr's own advice: "use tabs t
 | 5 | `tester` | tester; a second pane for a dev server and its logs when a smoke test needs one |
 | 6 | `reviewer` | reviewer |
 | 7 | `pr` | pr |
+| 8 | `researcher` | researcher; any agent asks it for web references when unsure |
 
 Agent names carry a task prefix (e.g. `rl-coder`) because herdr names are unique across the whole server.
 
@@ -61,7 +65,7 @@ Tabs (numbers assume the harness created them in a fresh workspace; other open t
 
 | Keys | Does |
 |---|---|
-| `ctrl+b` `1` … `7` | jump to lead / architect / tracker / coder / tester / reviewer / pr |
+| `ctrl+b` `1` … `8` | jump to lead / architect / tracker / coder / tester / reviewer / pr / researcher |
 | `ctrl+b` `n` / `p` | next / previous tab |
 | `ctrl+b` `g` | go-to picker |
 
@@ -92,7 +96,7 @@ nvim sidebar (custom bindings in [`herdr/config.toml`](../herdr/config.toml)):
 flowchart TD
   START(["You: /harness task"]) --> PRE{"LEAD: engineering<br/>plugin installed?"}
   PRE -->|no| INST["LEAD installs it"] --> A
-  PRE -->|yes| A["LEAD → architect: design<br/>prior art · 2–3 approaches · recommendation"]
+  PRE -->|yes| A["LEAD starts researcher<br/>LEAD → architect: design<br/>prior art · 2–3 approaches · recommendation"]
   A -->|DESIGN SKIP| T
   A -->|DESIGN READY| DG{{"⏸ You: design gate"}}
   DG -->|comments / go with B| REVISE["LEAD → architect: revise"] --> DG
@@ -133,6 +137,7 @@ rl-coder              4   working   waiting on specialists
 rl-tester             5   working   checks + smoke
 rl-reviewer           6   idle      —
 rl-pr                 7   idle      PR #31 open
+rl-researcher         8   working   Redis vs Postgres queue (for architect)
 prs        #31 ✓ #32 open
 decisions  none
 next       tester result, then review
@@ -149,7 +154,8 @@ secrets, permissions, quotas or anything prod → you. The fix goes through the 
 
 Helpers never ask you directly. They send `ASK` with options and a recommendation to the lead (area specialists go through the coder).
 The lead collects them, plus any agent stuck on a permission prompt, and asks you **once** in the lead tab as a numbered
-"Decisions needed" list. Independent work keeps going while you decide.
+"Decisions needed" list. Every real choice comes with the researcher's `docs/research/` file and a one-line answer,
+so you decide with sources in front of you. Independent work keeps going while you decide.
 
 ## Where you step in
 
@@ -170,5 +176,6 @@ The lead collects them, plus any agent stuck on a permission prompt, and asks yo
 | tester | Runs the CI checks, acceptance and smoke tests; replies `TEST PASS` or `TEST FAIL` | testing-strategy, api-test-suite-builder, playwright-pro, performance-profiler, qa-browser-automation, data-quality-auditor | Fixes product code, commits |
 | reviewer | Replies `REVIEW CLEAN` or `REVIEW FINDINGS` | code-review + security-review (built in), senior-security, ai-security, cloud-security, red-team, threat-detection, security-audit | Edits files |
 | pr | Branch, commit, push, PR body with Notion links | deploy-checklist | Force-pushes, merges |
+| researcher | Web references for any agent or the lead; writes `docs/research/`, replies `RESEARCH DONE` | deep-research (multi-angle questions) | Decides, writes code |
 
 Role files: [roles/](roles/) · Coder subagents: [agents/](agents/)
