@@ -1,0 +1,30 @@
+# harness-pi
+
+A copy of the Claude Code harness (`../harness`) that runs every agent in [pi](https://pi.dev) on
+`anthropic/claude-opus-5-5`. Same tabs, gates, roles and status board; the Claude harness is untouched and both can run at once.
+
+Start it from a pi session inside herdr: `/skill:harness-pi <task>`.
+
+## What differs from the Claude harness
+
+| Piece | Claude harness | harness-pi |
+|---|---|---|
+| Agents | `herdr agent start --kind claude` | `--kind pi -- --model anthropic/claude-opus-5-5` |
+| Coder's area specialists | Claude Code subagents (`agents/` → `~/.claude/agents`) | pi-subagents agents (`agents/` → `~/.pi/agent/agents/harness-pi`), resumed by run id |
+| Researcher | WebSearch / WebFetch, deep-research | pi-web-access (`web_search`, `fetch_content`), builtin `researcher` + `evidence-auditor` subagents |
+| Reviewer | built-in `/code-review`, `/security-review` | reads the diff itself (+ `reviewer` subagents for big diffs) and the vendored senior-security skill |
+| Tester browser QA | Claude in Chrome | headless Playwright |
+| Tracker (Notion) | Notion plugin MCP | pi's built-in MCP with the Notion server |
+| Skills | Claude plugins | the same skill folders, linked in `skills/`; `vendor/` is shared with `../harness` |
+| Permission prompts | auto mode | none: the role rules are the only guard |
+| Watching specialists | zoetrope | the coder pane |
+
+## Setup (once)
+
+```
+brew upgrade pi-coding-agent              # pi-subagents needs pi >= 1.2
+pi install npm:pi-subagents
+pi install npm:pi-web-access
+pi                                        # then /login → Anthropic, and add the Notion MCP server
+./install.sh                              # links ~/.pi/agent/skills/harness-pi and ~/.pi/agent/agents/harness-pi
+```

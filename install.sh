@@ -18,6 +18,8 @@ link claude/CLAUDE.md   ~/.claude/CLAUDE.md
 link herdr/plugins/hhdebb.herdr-radar.toml ~/.config/herdr/plugins/config/hhdebb.herdr-radar/config.toml
 link herdr/plugins/persiyanov.reviewr.toml ~/.config/herdr/plugins/config/persiyanov.reviewr/config.toml
 link harness/agents     ~/.claude/agents
+link harness-pi         ~/.pi/agent/skills/harness-pi   # pi copy of the harness
+link harness-pi/agents  ~/.pi/agent/agents/harness-pi
 link bin/gh             ~/bin/gh   # per-repo GitHub account via `git config github.user`
 
 if command -v claude >/dev/null; then
