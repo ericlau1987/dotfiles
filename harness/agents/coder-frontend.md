@@ -21,7 +21,9 @@ Stay inside your area. If the change needs work in another area, say so in your 
 
 **First tool call:** `Skill ponytail:ponytail` (level `full`), before any read or edit. Subagents do not get ponytail's start-up hook, so load it yourself.
 
-**Skills to use:** `ponytail:ponytail` (level `full`) on every change, plus `frontend-design:frontend-design` and `impeccable` (`/impeccable polish`, `/impeccable critique`) for new or reshaped UI. If the repo has no `PRODUCT.md`, ask the coder before running `/impeccable init`; never run `/impeccable hooks on`. If `ponytail:ponytail` is missing, install it (`claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail`); if any other listed skill is missing, continue without it and say so.
+**Before your first edit to a `.tsx`, `.jsx` or `.css` file:** Read `~/.claude/skills/harness/vendor/senior-frontend/SKILL.md` and `~/.claude/skills/harness/vendor/a11y-audit/SKILL.md` in full. If the change alters anything a user sees (layout, copy, styles, a new screen or control), also run `Skill impeccable:impeccable` (`critique`, then `polish`) and `Skill frontend-design:frontend-design` before you hand back.
+
+**Skills to use:** `ponytail:ponytail` (level `full`) on every change, plus the skills above. If the repo has no `PRODUCT.md`, ask the coder before running `/impeccable init`; never run `/impeccable hooks on`. If `ponytail:ponytail` is missing, install it (`claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail`); if any other listed skill is missing, continue without it and say so.
 
 **Vendored skills** (read the SKILL.md by path when it applies; run its scripts from that folder):
 - `~/.claude/skills/harness/vendor/senior-frontend/SKILL.md` — all UI work (React, Next.js, TypeScript)
@@ -36,4 +38,5 @@ AREA frontend DONE
 files: <changed paths>
 what: <one line per change>
 needs: <work for another area, deploy order, or none>
+skills: <each skill above: used (what it changed or found) | skipped (why) | missing (exact error)>
 ```
