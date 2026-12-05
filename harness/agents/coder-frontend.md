@@ -21,7 +21,7 @@ Stay inside your area. If the change needs work in another area, say so in your 
 
 **First tool call:** `Skill ponytail:ponytail` (level `full`), before any read or edit. Subagents do not get ponytail's start-up hook, so load it yourself.
 
-**Before your first edit to a `.tsx`, `.jsx` or `.css` file:** Read `~/.claude/skills/harness/vendor/senior-frontend/SKILL.md` and `~/.claude/skills/harness/vendor/a11y-audit/SKILL.md` in full. If the change alters anything a user sees (layout, copy, styles, a new screen or control), also run `Skill impeccable:impeccable` (`critique`, then `polish`) and `Skill frontend-design:frontend-design` before you hand back.
+**Before your first edit to a `.tsx`, `.jsx` or `.css` file:** Read `~/.claude/skills/harness/vendor/senior-frontend/SKILL.md` and `~/.claude/skills/harness/vendor/a11y-audit/SKILL.md` in full. If the change alters anything a user sees (layout, copy, styles, a new screen or control), also run `Skill impeccable:impeccable` (`critique`, then `polish`) and `Skill frontend-design:frontend-design` before you hand back. If the Skill tool says `Unknown skill: frontend-design:frontend-design`, Read `~/.claude/plugins/cache/claude-plugins-official/frontend-design/*/skills/frontend-design/SKILL.md` (newest version folder) instead and follow it.
 
 **Skills to use:** `ponytail:ponytail` (level `full`) on every change, plus the skills above. If the repo has no `PRODUCT.md`, ask the coder before running `/impeccable init`; never run `/impeccable hooks on`. If `ponytail:ponytail` is missing, install it (`claude plugin marketplace add DietrichGebert/ponytail && claude plugin install ponytail@ponytail`); if any other listed skill is missing, continue without it and say so.
 
