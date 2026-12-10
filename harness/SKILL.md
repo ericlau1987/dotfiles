@@ -129,7 +129,9 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    - `DESIGN READY <path>` → **design gate:** show the user the doc path, summary and open questions, and wait.
      Comments → architect `revise <comments>` → show again. Approved → architect: `the user approved; set Status: Approved`.
      Do not start step 1 until the design is approved.
-1. **Tracker next.** In the `tracker` tab root pane, start a `claude` agent named `<p>-tracker`. Prompt it:
+1. **Task board.** When you (or any agent) need the Notion board, e.g. to find a task by name, use the `## Task board`
+   section of the repo root's `AGENTS.md`; if it has none, the matching section of `boards.md` here (else `default`).
+   **Tracker next.** In the `tracker` tab root pane, start a `claude` agent named `<p>-tracker`. Prompt it:
    `Read ~/.claude/skills/harness/roles/tracker.md and follow it. plan <the user's task, repo path, branch> [design <doc path>]`
    Wait for its `TRACKER PLAN`. If it replies `TRACKER ASK`, relay the question to the user.
 2. **Coder, reviewer, pr.** Start each in the root pane of its own tab: `<p>-coder` (`coder` tab, `roles/coder.md`),
