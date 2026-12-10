@@ -25,7 +25,7 @@ Stay inside your area. If the change needs work in another area, say so in your 
 
 **First step:** read the `ponytail` skill (level `full`) before any read or edit.
 
-**Before your first edit to a `.tsx`, `.jsx` or `.css` file:** Read `~/.pi/agent/skills/harness-pi/vendor/senior-frontend/SKILL.md` and `~/.pi/agent/skills/harness-pi/vendor/a11y-audit/SKILL.md` in full. If the change alters anything a user sees (layout, copy, styles, a new screen or control), also run the `impeccable` skill (`critique`, then `polish`) before you hand back.
+**Before your first edit to a `.tsx`, `.jsx` or `.css` file:** Read `~/.pi/agent/skills/harness-pi/vendor/senior-frontend/SKILL.md` and `~/.pi/agent/skills/harness-pi/vendor/a11y-audit/SKILL.md` in full. If the change alters anything a user sees (layout, copy, styles, a new screen or control), also run the `impeccable` skill (`critique`, then `polish`) and the `frontend-design` skill before you hand back.
 
 **Skills to use:** `ponytail` (level `full`) on every change, plus the skills above. If the repo has no `PRODUCT.md`, ask the coder before running `/impeccable init`; never run `/impeccable hooks on`. If any other listed skill is missing, continue without it and say so.
 
