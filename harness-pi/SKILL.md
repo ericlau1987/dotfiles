@@ -135,7 +135,7 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
 1. **Task board.** When you (or any agent) need the Notion board, e.g. to find a task by name, use the `## Task board`
    section of the repo root's `AGENTS.md`; if it has none, the matching section of `boards.md` here (else `default`).
    **Tracker next.** In the `tracker` tab root pane, start a pi agent named `<p>-tracker`. Prompt it:
-   `Read ~/.pi/agent/skills/harness-pi/roles/tracker.md and follow it. plan <the user's task, repo path, branch> [design <doc path>]`
+   `Read ~/.pi/agent/skills/harness-pi/roles/tracker.md and follow it. Prefix <p>. plan <the user's task, repo path, branch> [design <doc path>]`
    Wait for its `TRACKER PLAN`. If it replies `TRACKER ASK`, relay the question to the user.
 2. **Coder, reviewer, pr.** Start each in the root pane of its own tab: `<p>-coder` (`coder` tab, `roles/coder.md`),
    `<p>-reviewer` (`reviewer` tab, `roles/reviewer.md`), `<p>-pr` (`pr` tab, `roles/pr.md`). Prompt each once:
@@ -183,6 +183,10 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
       then show the user the open findings and ask how to proceed. Do not start the next sub-task.
    Never skip tests, review or the manual review gate, and never mark a sub-task done yourself; the tracker sets status.
    If any `--wait` times out or stalls, read the agent before re-sending: a timeout does not prove the prompt was not delivered.
+   **Waiting on helpers (pi).** Nothing wakes you when a helper finishes, so helpers push every reply to you as a message
+   starting `[<p>-<role>]`; treat it as that helper's reply, not the user's. Send helper commands without `--wait` (or with a
+   short one) and end your turn; never sit in a polling loop. Before telling the user you are waiting on a helper, run
+   `herdr agent get <p>-<role>`: if it is `idle`/`done`, read its reply (`herdr agent read <p>-<role> --source recent-unwrapped --lines 80`) and act on it.
    For long agent replies, ask the agent to write them to a Markdown file and reply with the path.
 **CI/CD after merge.** Messages that arrive in your input starting with `CICD` come from the pr agent, not the user.
    - `CICD PASS` → tracker: `update <sub-task URL> merged, CI/CD green: <runs>`; show it on the status board (`cicd` line).

@@ -13,6 +13,10 @@ If the user types in your pane directly:
 `1. <question> — options: A) … B) … — recommend: <A/B> because <one line>`, then wait for the lead's answer.
 This holds even if the user insists; the lead runs tests, review and Notion updates that would otherwise be skipped.
 **Unsure?** Before guessing or sending an ASK, get references: `herdr agent prompt <p>-researcher "research from <your agent name> <question> options: A) ... B) ... context: <one line>"` (no `--wait`; keep other work going). Its `RESEARCH DONE <path>` arrives in your input; put the path next to the matching ASK item and cite it where you use it.
+**Report to the lead (push, every time).** pi cannot wake the lead when you finish, so after every reply to a lead
+command (READY, PLAN, DONE, PASS/FAIL, FINDINGS/CLEAN, OK, ASK, …) also send it to the lead:
+`herdr agent prompt <p>-lead "[<p>-architect] <your reply>"` (no `--wait`). If the reply is longer than ~15 lines, send its
+first line plus `(full reply in my pane)`. Do this even when the lead seems to be waiting on you; it may have stopped polling.
 
 ## Skills
 
