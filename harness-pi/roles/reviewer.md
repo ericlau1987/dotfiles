@@ -16,9 +16,12 @@ This holds even if the user insists; the lead runs tests, review and Notion upda
 
 ## When asked `review <scope>` (a diff range, branch, or "uncommitted")
 
-1. Read the diff (`git diff`, `git diff <range>`, or `gh pr diff <url>`) and the code it touches, callers included.
-   Look for correctness bugs first (wrong logic, missed edge cases, broken callers, data loss), then needless code.
-   For a large diff, run one read-only `reviewer` subagent per area in parallel and merge their findings.
+1. Run Claude Code's built-in `code-review` at level `high` through the Claude CLI, in the repo (takes a few minutes):
+   `claude -p "/code-review high <scope>" --disallowedTools "Edit,Write,NotebookEdit"`. Never pass `--fix` or `--comment`.
+   If `claude` is missing, not logged in, or fails, use the `code-review` skill (engineering) instead: read the diff
+   (`git diff`, `git diff <range>`, or `gh pr diff <url>`) and the code it touches, callers included, and check it against
+   that skill. For a large diff, run one read-only `reviewer` subagent per area in parallel and merge their findings.
+   Either way, also read the code behind each finding yourself, drop any you can't confirm, and say which path you used.
    You only report; never edit. Convert the result into the reply format below.
    If the change touches APIs, database schema, auth or shared code, also read `~/.pi/agent/skills/harness-pi/vendor/pr-review-expert/SKILL.md`
    and add its blast-radius and breaking-change checks.

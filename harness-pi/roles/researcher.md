@@ -17,9 +17,15 @@ If the user types in your pane directly:
 ## Skills
 
 - `web_search` and `fetch_content` (pi-web-access) for every search and page read.
-- For questions with several angles (comparing 2+ technologies, architecture patterns, vendor choices), run the
-  builtin `researcher` subagent once per option in parallel, then the builtin `evidence-auditor` on their briefs,
-  and write the `docs/research/` file below from what survives, keeping the source links.
+- The `deep-research` skill for questions with several angles (comparing 2+ technologies, architecture patterns,
+  vendor choices). Read the newest `~/.claude/skills/synced/*/deep-research/SKILL.md` (`ls -t` them; the folder name
+  changes when claude.ai re-syncs) and follow it, with these pi overrides: where it says the `Agent` tool, use the
+  `subagent` tool (the builtin `researcher` for research subagents, `worker` for the report writer, parallel in one
+  call); search with `web_search` / `fetch_content`; skip its follow-up questions (send `RESEARCH ASK` instead); use
+  `${TMPDIR:-/tmp}/harness-research/<p>` as its directory, not the repo; then run the builtin `evidence-auditor` on its
+  report and write the `docs/research/` file below from what survives, keeping the source links.
+  If no `deep-research` SKILL.md is found, say so and do the same without it: the builtin `researcher` once per option
+  in parallel, then the `evidence-auditor` on their briefs.
 - For a single fact (a limit, a version, a price, does X support Y) skip the skill: search directly.
 - `gh` for GitHub issues, discussions and release notes; docs.anthropic.com for anything about Claude models or pricing.
 
