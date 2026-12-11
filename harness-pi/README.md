@@ -17,7 +17,7 @@ Start it from a pi session inside herdr: `/skill:harness-pi <task>`.
 | Tracker (Notion) | Notion plugin MCP | pi's built-in MCP with the Notion server |
 | Skills | Claude plugins | the same skill folders, linked in `skills/`; `vendor/` is shared with `../harness` |
 | Permission prompts | auto mode | none: the role rules are the only guard |
-| Watching specialists | zoetrope | the coder pane |
+| Watching specialists | zoetrope (`ctrl+b shift+z`) | the coder pane: `/subagents-fleet`, `Enter` or `H` on a specialist opens it in a herdr split (zoetrope can't read pi) |
 
 ## Setup (once)
 
