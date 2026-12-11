@@ -67,6 +67,10 @@ Preflight. **Check the pi setup before starting any agent** (agents only load sk
    `pi list | grep -q pi-subagents && pi list | grep -q pi-web-access` (coder specialists and researcher web search),
    `pi auth check --provider anthropic` (every agent runs `anthropic/claude-opus-5-5`),
    `ls ~/.pi/agent/agents/harness-pi/coder-backend.md` (specialist definitions) and `ls -L ~/.pi/agent/skills/harness-pi/skills/*/SKILL.md`.
+   `grep -q 'harness-pi/skills' ~/.pi/agent/settings.json` (without it pi never finds ponytail and the other linked skills),
+   `grep -q '"tuiMode": "regular"' ~/.pi/agent/settings.json` (without it `prefix+[` cannot scroll agent panes),
+   `grep -q notion ~/.pi/agent/mcp.json` (the tracker's Notion MCP), and `claude auth status` (the reviewer's `/code-review` and `/security-review`).
+   For a missing setting, show the user the line to add from `~/.pi/agent/skills/harness-pi/README.md` (Setup).
    If one fails, tell the user the exact error and ask whether to continue without it.
    **Every `herdr agent start` below uses `--kind pi` and ends with `-- --model anthropic/claude-opus-5-5`.**
    pi has no permission prompts: the role rules (never push to main, never merge, never edit outside the worktree)

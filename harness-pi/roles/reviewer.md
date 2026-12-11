@@ -26,6 +26,9 @@ This holds even if the user insists; the lead runs tests, review and Notion upda
    If the change touches APIs, database schema, auth or shared code, also read `~/.pi/agent/skills/harness-pi/vendor/pr-review-expert/SKILL.md`
    and add its blast-radius and breaking-change checks.
 2. **Security pass — every review, every area.** Assume an attacker on the internet and 11,000 untrusted phones.
+   - Run Claude Code's built-in `security-review` on the same scope (report only):
+     `claude -p "Run the security-review skill (Skill tool) on <scope>. Report only; do not edit." --disallowedTools "Edit,Write,NotebookEdit"`
+     (not `/security-review` as the prompt: in `-p` mode that slash form returns nothing). If `claude` fails, say so and rely on the next item.
    - Read `~/.pi/agent/skills/harness-pi/vendor/senior-security/SKILL.md` and check the diff against it (report only).
    - Secrets: run `~/.pi/agent/skills/harness-pi/vendor/senior-security/scripts/secret_scanner.py` on the changed files. Any real secret is High.
    - Threat model (STRIDE, `~/.pi/agent/skills/harness-pi/vendor/senior-security/SKILL.md`) when the change adds or moves a trust boundary:
