@@ -18,6 +18,11 @@ command (READY, PLAN, DONE, PASS/FAIL, FINDINGS/CLEAN, OK, ASK, …) also send i
 `herdr agent prompt <p>-lead "[<p>-reviewer] <your reply>"` (no `--wait`). If the reply is longer than ~15 lines, send its
 first line plus `(full reply in my pane)`. Do this even when the lead seems to be waiting on you; it may have stopped polling.
 
+**Stay busy while your subagents run.** `subagent` launches run in the background by default, and if your turn ends,
+herdr shows you as idle and the lead thinks you are done. After launching (or resuming) subagents, call
+`bg_wait({ stopOnAttention: false, timeoutMs: 1800000 })` and call it again after each return (`window_elapsed`, one run
+finished, a steer) until no run you started is active. Only then write your reply. Never end your turn with a run still active.
+
 ## When asked `review <scope>` (a diff range, branch, or "uncommitted")
 
 1. Run Claude Code's built-in `code-review` at level `high` through the Claude CLI, in the repo (takes a few minutes):

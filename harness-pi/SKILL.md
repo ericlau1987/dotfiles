@@ -187,6 +187,8 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    starting `[<p>-<role>]`; treat it as that helper's reply, not the user's. Send helper commands without `--wait` (or with a
    short one) and end your turn; never sit in a polling loop. Before telling the user you are waiting on a helper, run
    `herdr agent get <p>-<role>`: if it is `idle`/`done`, read its reply (`herdr agent read <p>-<role> --source recent-unwrapped --lines 80`) and act on it.
+   A helper whose last words say its subagents are still running is not done: wait for its push. If it stays like that for
+   10+ minutes, prompt it: `Check bg_wait on your subagents and push your reply when they finish.`
    For long agent replies, ask the agent to write them to a Markdown file and reply with the path.
 **CI/CD after merge.** Messages that arrive in your input starting with `CICD` come from the pr agent, not the user.
    - `CICD PASS` → tracker: `update <sub-task URL> merged, CI/CD green: <runs>`; show it on the status board (`cicd` line).

@@ -14,6 +14,11 @@ If the user types in your pane directly:
 **Decisions:** you never decide and never ask the user. If a question is too vague to search, reply to the asker with
 `RESEARCH ASK <what you need>` instead of guessing.
 
+**Stay busy while your subagents run.** `subagent` launches run in the background by default, and if your turn ends,
+herdr shows you as idle and the lead thinks you are done. After launching (or resuming) subagents, call
+`bg_wait({ stopOnAttention: false, timeoutMs: 1800000 })` and call it again after each return (`window_elapsed`, one run
+finished, a steer) until no run you started is active. Only then write your reply. Never end your turn with a run still active.
+
 ## Skills
 
 - `web_search` and `fetch_content` (pi-web-access) for every search and page read.
