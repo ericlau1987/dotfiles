@@ -35,9 +35,36 @@ if command -v claude >/dev/null; then
     claude plugin marketplace add cloudflare/skills
     claude plugin install cloudflare@cloudflare
   }
+  # marketplaces harness-pi links skills from (no plugin install needed)
+  for m in cathrynlavery/diagram-design pbakaus/impeccable anthropics/claude-plugins-official; do
+    [ -d ~/.claude/plugins/marketplaces/"${m#*/}" ] || claude plugin marketplace add "$m"
+  done
 else
   echo "claude not installed: skipping engineering, ponytail and cloudflare plugins"
 fi
+
+# harness-pi skills: links into this machine's Claude plugin folders (gitignored: paths differ per machine)
+M=~/.claude/plugins/marketplaces
+mkdir -p "$D/harness-pi/skills"
+while read -r name target; do
+  if [ -e "$M/$target" ]; then ln -sfn "$M/$target" "$D/harness-pi/skills/$name"
+  else echo "harness-pi: missing $M/$target (skill $name)"; fi
+done <<'SKILLS'
+architecture     knowledge-work-plugins/engineering/skills/architecture
+code-review      knowledge-work-plugins/engineering/skills/code-review
+debug            knowledge-work-plugins/engineering/skills/debug
+deploy-checklist knowledge-work-plugins/engineering/skills/deploy-checklist
+system-design    knowledge-work-plugins/engineering/skills/system-design
+testing-strategy knowledge-work-plugins/engineering/skills/testing-strategy
+cloudflare       cloudflare/skills
+diagram-design   diagram-design/skills/diagram-design
+frontend-design  claude-plugins-official/plugins/frontend-design/skills/frontend-design
+impeccable       impeccable/.pi/skills/impeccable
+ponytail         ponytail/skills/ponytail
+SKILLS
+
+# pi: Notion MCP for the harness-pi tracker (log in once from pi); kept if the file exists
+[ -e ~/.pi/agent/mcp.json ] || { mkdir -p ~/.pi/agent; printf '{\n  "mcpServers": {\n    "notion": { "url": "https://mcp.notion.com/mcp" }\n  }\n}\n' > ~/.pi/agent/mcp.json; echo "created ~/.pi/agent/mcp.json (Notion)"; }
 
 command -v zoe >/dev/null || { command -v brew >/dev/null && brew install furkankly/tap/zoetrope; }
 

@@ -26,7 +26,7 @@ brew upgrade pi-coding-agent              # pi-subagents needs pi >= 1.2
 pi install npm:pi-subagents
 pi install npm:pi-web-access
 pi                                        # then /login → Anthropic, and add the Notion MCP server
-./install.sh                              # links ~/.pi/agent/skills/harness-pi and ~/.pi/agent/agents/harness-pi
+./install.sh                              # links harness-pi + its agents, builds skills/ links for this machine, adds the Notion MCP
 ```
 
 Then add these to `~/.pi/agent/settings.json`:
