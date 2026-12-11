@@ -28,3 +28,8 @@ pi install npm:pi-web-access
 pi                                        # then /login → Anthropic, and add the Notion MCP server
 ./install.sh                              # links ~/.pi/agent/skills/harness-pi and ~/.pi/agent/agents/harness-pi
 ```
+
+Then add these to `~/.pi/agent/settings.json`:
+- `"skills": ["~/.pi/agent/skills/harness-pi/skills"]`: pi stops looking inside a folder once it finds a `SKILL.md`, so
+  without this it never finds the linked skills in `skills/` (ponytail, impeccable, frontend-design, …).
+- `"tuiMode": "regular"`: fullscreen mode (the default) draws on the alternate screen, so herdr's `prefix+[` finds no scrollback.
