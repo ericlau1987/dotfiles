@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# pi-slack <workspace>: give pi agents one Slack workspace, as MCP server `slack-<workspace>`.
+# <workspace> is the link's subdomain (intentivworkspace.slack.com → intentivworkspace), so agents
+# pick the server from the link. Each server signs in on its own; credentials stay on this machine.
+# pi-slack (no args) lists the Slack servers and their state.
+# Slack only accepts registered apps: this reuses the client the Claude Slack plugin registers.
+set -euo pipefail
+if [ $# -eq 0 ]; then pi mcp list 2>&1 | grep -A1 '^slack-' || echo "no Slack workspaces yet: pi-slack <workspace>"; exit 0; fi
+ws=$(printf '%s' "$1" | sed -E 's#^https?://##; s#\.slack\.com.*$##; s#[^A-Za-z0-9-]##g' | tr 'A-Z' 'a-z')
+[ -n "$ws" ] || { echo "usage: pi-slack <workspace subdomain>"; exit 1; }
+mkdir -p ~/.pi/agent
+python3 - "slack-$ws" <<'PY'
+import json, os, sys
+p = os.path.expanduser("~/.pi/agent/mcp.json")
+d = json.load(open(p)) if os.path.exists(p) else {}
+d.setdefault("mcpServers", {}).setdefault(sys.argv[1], {
+    "url": "https://mcp.slack.com/mcp",
+    "oauth": {"clientId": "1601185624273.8899143856786", "callbackPort": 3118}})
+json.dump(d, open(p, "w"), indent=2)
+PY
+echo "slack-$ws is in ~/.pi/agent/mcp.json. Sign in and pick the '$ws' workspace in the browser:"
+pi mcp login "slack-$ws"
+echo "Running pi agents see it after /reload."

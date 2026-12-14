@@ -21,6 +21,7 @@ link harness/agents     ~/.claude/agents
 link harness-pi         ~/.pi/agent/skills/harness-pi   # pi copy of the harness
 link harness-pi/agents  ~/.pi/agent/agents/harness-pi
 link bin/gh             ~/bin/gh   # per-repo GitHub account via `git config github.user`
+link bin/pi-slack       ~/bin/pi-slack   # add a Slack workspace to pi: pi-slack <workspace>
 
 if command -v claude >/dev/null; then
   claude plugin list 2>/dev/null | grep -q engineering@knowledge-work-plugins || {
@@ -63,20 +64,16 @@ impeccable       impeccable/.pi/skills/impeccable
 ponytail         ponytail/skills/ponytail
 SKILLS
 
-# pi MCP servers for harness-pi (other servers kept): Notion for the tracker, Slack for reading threads.
-# Slack only accepts registered apps, so this reuses the client the Claude Slack plugin registers.
-# Sign in once each: pi mcp login notion; pi mcp login slack
+# pi: Notion MCP for the harness-pi tracker (log in once: pi mcp login notion); other servers kept.
+# Slack workspaces are added per machine with `pi-slack <workspace>` (bin/pi-slack).
 mkdir -p ~/.pi/agent
 python3 - <<'PY'
 import json, os
 p = os.path.expanduser("~/.pi/agent/mcp.json")
 d = json.load(open(p)) if os.path.exists(p) else {}
-s = d.setdefault("mcpServers", {})
-s.setdefault("notion", {"url": "https://mcp.notion.com/mcp"})
-s.setdefault("slack", {"url": "https://mcp.slack.com/mcp",
-                       "oauth": {"clientId": "1601185624273.8899143856786", "callbackPort": 3118}})
+d.setdefault("mcpServers", {}).setdefault("notion", {"url": "https://mcp.notion.com/mcp"})
 json.dump(d, open(p, "w"), indent=2)
-print("updated ~/.pi/agent/mcp.json (notion, slack)")
+print("updated ~/.pi/agent/mcp.json (notion)")
 PY
 
 # pi settings harness-pi needs (other keys kept): linked skills, scrollable panes, summarise context at 200k of 1M

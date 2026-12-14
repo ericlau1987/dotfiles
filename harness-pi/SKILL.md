@@ -70,7 +70,7 @@ Preflight. **Check the pi setup before starting any agent** (agents only load sk
    `grep -q 'harness-pi/skills' ~/.pi/agent/settings.json` (without it pi never finds ponytail and the other linked skills),
    `grep -q '"tuiMode": "regular"' ~/.pi/agent/settings.json` (without it `prefix+[` cannot scroll agent panes),
    `grep -q reserveTokens ~/.pi/agent/settings.json` (summarise agent context at 200k tokens, not 1M), `[ "$PI_CACHE_RETENTION" = long ]` (1-hour prompt cache),
-   `grep -q notion ~/.pi/agent/mcp.json` (the tracker's Notion MCP), `grep -q slack ~/.pi/agent/mcp.json` (Slack threads; sign in once with `pi mcp login slack`), and `claude auth status` (the reviewer's `/code-review` and `/security-review`).
+   `grep -q notion ~/.pi/agent/mcp.json` (the tracker's Notion MCP),  and `claude auth status` (the reviewer's `/code-review` and `/security-review`).
    For a missing setting, ask the user to rerun the dotfiles `install.sh` (`~/.pi/agent/skills/harness-pi/README.md`, Setup) and open a new herdr tab.
    If one fails, tell the user the exact error and ask whether to continue without it.
    **Every `herdr agent start` below uses `--kind pi` and ends with `-- --model anthropic/claude-opus-5-5`, except `<p>-tracker`
@@ -193,6 +193,9 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    10+ minutes, prompt it: `Check bg_wait on your subagents and push your reply when they finish.`
    For long agent replies, ask the agent to write them to a Markdown file and reply with the path.
    **After a compaction** (your context was summarised), re-read this file and the status board before acting.
+   **Slack links:** each workspace is its own MCP server named `slack-<workspace>`, the link's subdomain
+   (`intentivworkspace.slack.com` → `slack-intentivworkspace`); use that server's tools to read it. If it is missing or not signed in,
+   ask the user to run `pi-slack <workspace>` (adds and signs in), then `/reload` yourself. Never read Slack through Notion's connector.
    Before reading a screenshot, shrink it (`sips -Z 1200 <img> --out /tmp/<name>-1200.png`) and read the copy.
 **CI/CD after merge.** Messages that arrive in your input starting with `CICD` come from the pr agent, not the user.
    - `CICD PASS` → tracker: `update <sub-task URL> merged, CI/CD green: <runs>`; show it on the status board (`cicd` line).
