@@ -5,7 +5,9 @@
 # pi-slack (no args) lists the Slack servers and their state.
 # Slack only accepts registered apps: this reuses the client the Claude Slack plugin registers.
 set -euo pipefail
-if [ $# -eq 0 ]; then pi mcp list 2>&1 | grep -A1 '^slack-' || echo "no Slack workspaces yet: pi-slack <workspace>"; exit 0; fi
+if [ $# -eq 0 ]; then  # pi mcp list exits 1 while any server needs sign-in
+  { pi mcp list 2>&1 || true; } | grep -A1 '^slack-' || echo "no Slack workspaces yet: pi-slack <workspace>"; exit 0
+fi
 ws=$(printf '%s' "$1" | sed -E 's#^https?://##; s#\.slack\.com.*$##; s#[^A-Za-z0-9-]##g' | tr 'A-Z' 'a-z')
 [ -n "$ws" ] || { echo "usage: pi-slack <workspace subdomain>"; exit 1; }
 mkdir -p ~/.pi/agent
