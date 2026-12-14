@@ -66,6 +66,25 @@ SKILLS
 # pi: Notion MCP for the harness-pi tracker (log in once from pi); kept if the file exists
 [ -e ~/.pi/agent/mcp.json ] || { mkdir -p ~/.pi/agent; printf '{\n  "mcpServers": {\n    "notion": { "url": "https://mcp.notion.com/mcp" }\n  }\n}\n' > ~/.pi/agent/mcp.json; echo "created ~/.pi/agent/mcp.json (Notion)"; }
 
+# pi settings harness-pi needs (other keys kept): linked skills, scrollable panes, summarise context at 200k of 1M
+mkdir -p ~/.pi/agent
+python3 - <<'PY'
+import json, os
+p = os.path.expanduser("~/.pi/agent/settings.json")
+s = json.load(open(p)) if os.path.exists(p) else {}
+skills = s.setdefault("skills", [])
+if "~/.pi/agent/skills/harness-pi/skills" not in skills:
+    skills.append("~/.pi/agent/skills/harness-pi/skills")
+s["tuiMode"] = "regular"
+mo = s.setdefault("compaction", {}).setdefault("modelOverrides", {})
+for m in ("anthropic/claude-opus-5-5", "anthropic/claude-sonnet-5-5"):
+    mo.setdefault(m, {})["reserveTokens"] = 800000
+json.dump(s, open(p, "w"), indent=2)
+print("updated ~/.pi/agent/settings.json")
+PY
+# pi: 1-hour prompt cache, so idle harness agents don't re-send their whole context
+grep -q PI_CACHE_RETENTION ~/.zshrc 2>/dev/null || { echo 'export PI_CACHE_RETENTION=long  # pi 1-hour prompt cache (harness-pi)' >> ~/.zshrc; echo "added PI_CACHE_RETENTION to ~/.zshrc"; }
+
 command -v zoe >/dev/null || { command -v brew >/dev/null && brew install furkankly/tap/zoetrope; }
 
 if command -v herdr >/dev/null; then

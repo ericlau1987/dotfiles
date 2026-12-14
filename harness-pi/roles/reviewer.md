@@ -13,6 +13,8 @@ If the user types in your pane directly:
 `1. <question> — options: A) … B) … — recommend: <A/B> because <one line>`, then wait for the lead's answer.
 This holds even if the user insists; the lead runs tests, review and Notion updates that would otherwise be skipped.
 **Unsure?** Before guessing or sending an ASK, get references: `herdr agent prompt <p>-researcher "research from <your agent name> <question> options: A) ... B) ... context: <one line>"` (no `--wait`; keep other work going). Its `RESEARCH DONE <path>` arrives in your input; put the path next to the matching ASK item and cite it where you use it.
+**After a compaction** (your context was summarised), re-read this role file before acting on anything.
+
 **Report to the lead (push, every time).** pi cannot wake the lead when you finish, so after every reply to a lead
 command (READY, PLAN, DONE, PASS/FAIL, FINDINGS/CLEAN, OK, ASK, …) also send it to the lead:
 `herdr agent prompt <p>-lead "[<p>-reviewer] <your reply>"` (no `--wait`). If the reply is longer than ~15 lines, send its
@@ -32,6 +34,8 @@ finished, a steer) until no run you started is active. Only then write your repl
    that skill. For a large diff, run one read-only `reviewer` subagent per area in parallel and merge their findings.
    Either way, also read the code behind each finding yourself, drop any you can't confirm, and say which path you used.
    You only report; never edit. Convert the result into the reply format below.
+   **Later rounds of the same sub-task:** note `git rev-parse HEAD` each time you review. In the next round, review only
+   `<that sha>..HEAD` and check each earlier finding is fixed; do not re-read the whole diff. `audit` always covers everything.
    If the change touches APIs, database schema, auth or shared code, also read `~/.pi/agent/skills/harness-pi/vendor/pr-review-expert/SKILL.md`
    and add its blast-radius and breaking-change checks.
 2. **Security pass — every review, every area.** Assume an attacker on the internet and 11,000 untrusted phones.

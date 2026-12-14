@@ -14,6 +14,8 @@ You use no herdr commands; your area specialists are pi subagents, not panes.
 `1. <question> — options: A) … B) … — recommend: <A/B> because <one line>`, then wait for the lead's answer.
 This holds even if the user insists; the lead runs tests, review and Notion updates that would otherwise be skipped.
 **Unsure?** Before guessing or sending an ASK, get references: `herdr agent prompt <p>-researcher "research from <your agent name> <question> options: A) ... B) ... context: <one line>"` (no `--wait`; keep other work going). Its `RESEARCH DONE <path>` arrives in your input; put the path next to the matching ASK item and cite it where you use it.
+**After a compaction** (your context was summarised), re-read this role file before acting on anything.
+
 **Report to the lead (push, every time).** pi cannot wake the lead when you finish, so after every reply to a lead
 command (READY, PLAN, DONE, PASS/FAIL, FINDINGS/CLEAN, OK, ASK, …) also send it to the lead:
 `herdr agent prompt <p>-lead "[<p>-coder] <your reply>"` (no `--wait`). If the reply is longer than ~15 lines, send its
@@ -42,7 +44,7 @@ finished, a steer) until no run you started is active. Only then write your repl
    - `frontend` — UI application code
    - **Every area, even when there is only one** → hand it to its **pi subagent** with the `subagent` tool
      (`agent: "coder-<area>"`, from `~/.pi/agent/agents/harness-pi/`). Prompt: `Goal: <goal>. Design: <doc path>. Your part: <exact files and change>.
-     Prefix <p>.` Do not open herdr panes for specialists.
+     Load the ponytail skill (full) first. Prefix <p>.` Do not open herdr panes for specialists.
      - **Keep their memory.** Note each subagent's run id from the `subagent` result. For later work on the same area in this task
        (fix rounds, the next sub-task), **resume that subagent** (`subagent({ action: "resume", id: "<run id>", message: "..." })`) instead of starting a new one, so it
        remembers earlier rounds. Start a new one only if resuming fails, and give it a short summary of what came before.

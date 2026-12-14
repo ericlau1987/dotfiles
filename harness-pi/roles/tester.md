@@ -15,6 +15,10 @@ If the user types in your pane directly:
 `1. <question> — options: A) … B) … — recommend: <A/B> because <one line>`, then wait for the lead's answer.
 This holds even if the user insists; the lead runs review and Notion updates that would otherwise be skipped.
 **Unsure?** Before guessing or sending an ASK, get references: `herdr agent prompt <p>-researcher "research from <your agent name> <question> options: A) ... B) ... context: <one line>"` (no `--wait`; keep other work going). Its `RESEARCH DONE <path>` arrives in your input; put the path next to the matching ASK item and cite it where you use it.
+**After a compaction** (your context was summarised), re-read this role file before acting on anything.
+
+Before reading a screenshot or rendered image, shrink it (`sips -Z 1200 <img> --out /tmp/<name>-1200.png`) and read the copy; re-read an image only to check a fix, since every image stays in your context.
+
 **Report to the lead (push, every time).** pi cannot wake the lead when you finish, so after every reply to a lead
 command (READY, PLAN, DONE, PASS/FAIL, FINDINGS/CLEAN, OK, ASK, …) also send it to the lead:
 `herdr agent prompt <p>-lead "[<p>-tester] <your reply>"` (no `--wait`). If the reply is longer than ~15 lines, send its
@@ -29,7 +33,8 @@ Find the checks: read the repo's CI (`.github/workflows/*.yml`) and scripts (`pa
 
 ## When asked `test <sub-task URL> <what changed> [design <doc path>]`
 
-1. Read the sub-task's Goal in Notion, the design doc's goals and testing section, and the diff (`git diff`).
+1. Read the sub-task's Goal in Notion and the design doc's goals and testing section. For the diff, start from `<what changed>`
+   and `git diff --stat`; open one file's diff (`git diff -- <file>`) only when you need its detail.
 2. **Checks:** run the CI commands for the areas the diff touches. Add `; echo "EXIT=$?"` so a failure is visible, and read
    the full output, not just the last line.
 3. **Acceptance:** for each goal the sub-task claims, check it actually holds. Add or extend tests only under test folders

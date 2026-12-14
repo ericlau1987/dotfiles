@@ -65,14 +65,16 @@ The user explicitly wants the tab layout below, so create these tabs even though
 
 Preflight. **Check the pi setup before starting any agent** (agents only load skills and extensions at startup):
    `pi list | grep -q pi-subagents && pi list | grep -q pi-web-access` (coder specialists and researcher web search),
-   `pi auth check --provider anthropic` (every agent runs `anthropic/claude-opus-5-5`),
+   `pi auth check --provider anthropic` (agents run `anthropic/claude-opus-5-5`; tracker and pr run `anthropic/claude-sonnet-5-5`),
    `ls ~/.pi/agent/agents/harness-pi/coder-backend.md` (specialist definitions) and `ls -L ~/.pi/agent/skills/harness-pi/skills/*/SKILL.md`.
    `grep -q 'harness-pi/skills' ~/.pi/agent/settings.json` (without it pi never finds ponytail and the other linked skills),
    `grep -q '"tuiMode": "regular"' ~/.pi/agent/settings.json` (without it `prefix+[` cannot scroll agent panes),
+   `grep -q reserveTokens ~/.pi/agent/settings.json` (summarise agent context at 200k tokens, not 1M), `[ "$PI_CACHE_RETENTION" = long ]` (1-hour prompt cache),
    `grep -q notion ~/.pi/agent/mcp.json` (the tracker's Notion MCP), and `claude auth status` (the reviewer's `/code-review` and `/security-review`).
-   For a missing setting, show the user the line to add from `~/.pi/agent/skills/harness-pi/README.md` (Setup).
+   For a missing setting, ask the user to rerun the dotfiles `install.sh` (`~/.pi/agent/skills/harness-pi/README.md`, Setup) and open a new herdr tab.
    If one fails, tell the user the exact error and ask whether to continue without it.
-   **Every `herdr agent start` below uses `--kind pi` and ends with `-- --model anthropic/claude-opus-5-5`.**
+   **Every `herdr agent start` below uses `--kind pi` and ends with `-- --model anthropic/claude-opus-5-5`, except `<p>-tracker`
+   and `<p>-pr`, which end with `-- --model anthropic/claude-sonnet-5-5`** (Notion, git and CI work: half the price).
    pi has no permission prompts: the role rules (never push to main, never merge, never edit outside the worktree)
    are the only guard, so repeat them in any prompt that hands an agent git or deploy work.
 
@@ -190,6 +192,8 @@ Layout (you are the lead, `--here` mode). `WT` is your checkout (`git rev-parse 
    A helper whose last words say its subagents are still running is not done: wait for its push. If it stays like that for
    10+ minutes, prompt it: `Check bg_wait on your subagents and push your reply when they finish.`
    For long agent replies, ask the agent to write them to a Markdown file and reply with the path.
+   **After a compaction** (your context was summarised), re-read this file and the status board before acting.
+   Before reading a screenshot, shrink it (`sips -Z 1200 <img> --out /tmp/<name>-1200.png`) and read the copy.
 **CI/CD after merge.** Messages that arrive in your input starting with `CICD` come from the pr agent, not the user.
    - `CICD PASS` → tracker: `update <sub-task URL> merged, CI/CD green: <runs>`; show it on the status board (`cicd` line).
    - `CICD FAIL` → **analyse first**: read the failed log (`gh run view <id> --log-failed`) and the merged diff, then classify:
