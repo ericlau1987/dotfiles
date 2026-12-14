@@ -15,9 +15,10 @@ python3 - "slack-$ws" <<'PY'
 import json, os, sys
 p = os.path.expanduser("~/.pi/agent/mcp.json")
 d = json.load(open(p)) if os.path.exists(p) else {}
-d.setdefault("mcpServers", {}).setdefault(sys.argv[1], {
+d.setdefault("mcpServers", {})[sys.argv[1]] = {
     "url": "https://mcp.slack.com/mcp",
-    "oauth": {"clientId": "1601185624273.8899143856786", "callbackPort": 3118}})
+    "oauth": {"clientId": "1601185624273.8899143856786", "callbackPort": 3118,
+              "callbackUrl": "http://localhost:3118/callback"}}  # the app allows localhost, not 127.0.0.1
 json.dump(d, open(p, "w"), indent=2)
 PY
 echo "slack-$ws is in ~/.pi/agent/mcp.json. Sign in and pick the '$ws' workspace in the browser:"
