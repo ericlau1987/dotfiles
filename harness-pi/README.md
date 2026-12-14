@@ -15,6 +15,7 @@ Start it from a pi session inside herdr: `/skill:harness-pi <task>`.
 | Reviewer | built-in `/code-review`, `/security-review` | the same through `claude -p`; falls back to the `code-review` skill and vendored senior-security |
 | Tester browser QA | Claude in Chrome | headless Playwright |
 | Tracker (Notion) | Notion plugin MCP | pi's built-in MCP with the Notion server |
+| Slack | Slack plugin MCP | pi's built-in MCP with the Slack server (`pi mcp login slack` once; reuses the Claude Slack app's client ID) |
 | Skills | Claude plugins | the same skill folders, linked in `skills/`; `vendor/` is shared with `../harness` |
 | Permission prompts | auto mode | none: the role rules are the only guard |
 | Watching specialists | zoetrope (`ctrl+b shift+z`) | the coder pane: `/subagents-fleet`, `Enter` or `H` on a specialist opens it in a herdr split (zoetrope can't read pi) |

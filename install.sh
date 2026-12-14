@@ -63,8 +63,21 @@ impeccable       impeccable/.pi/skills/impeccable
 ponytail         ponytail/skills/ponytail
 SKILLS
 
-# pi: Notion MCP for the harness-pi tracker (log in once from pi); kept if the file exists
-[ -e ~/.pi/agent/mcp.json ] || { mkdir -p ~/.pi/agent; printf '{\n  "mcpServers": {\n    "notion": { "url": "https://mcp.notion.com/mcp" }\n  }\n}\n' > ~/.pi/agent/mcp.json; echo "created ~/.pi/agent/mcp.json (Notion)"; }
+# pi MCP servers for harness-pi (other servers kept): Notion for the tracker, Slack for reading threads.
+# Slack only accepts registered apps, so this reuses the client the Claude Slack plugin registers.
+# Sign in once each: pi mcp login notion; pi mcp login slack
+mkdir -p ~/.pi/agent
+python3 - <<'PY'
+import json, os
+p = os.path.expanduser("~/.pi/agent/mcp.json")
+d = json.load(open(p)) if os.path.exists(p) else {}
+s = d.setdefault("mcpServers", {})
+s.setdefault("notion", {"url": "https://mcp.notion.com/mcp"})
+s.setdefault("slack", {"url": "https://mcp.slack.com/mcp",
+                       "oauth": {"clientId": "1601185624273.8899143856786", "callbackPort": 3118}})
+json.dump(d, open(p, "w"), indent=2)
+print("updated ~/.pi/agent/mcp.json (notion, slack)")
+PY
 
 # pi settings harness-pi needs (other keys kept): linked skills, scrollable panes, summarise context at 200k of 1M
 mkdir -p ~/.pi/agent
