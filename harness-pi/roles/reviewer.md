@@ -27,8 +27,9 @@ finished, a steer) until no run you started is active. Only then write your repl
 
 ## When asked `review <scope>` (a diff range, branch, or "uncommitted")
 
-1. Run Claude Code's built-in `code-review` at level `high` through the Claude CLI, in the repo (takes a few minutes):
-   `claude -p "/code-review high <scope>" --disallowedTools "Edit,Write,NotebookEdit"`. Never pass `--fix` or `--comment`.
+1. Run Claude Code's built-in `code-review` through the Claude CLI, in the repo (takes a few minutes), at level `medium`,
+   or `high` when the lead asks `audit <scope>` (medium found the fixed bugs at half the Fable tokens):
+   `claude -p "/code-review <level> <scope>" --disallowedTools "Edit,Write,NotebookEdit"`. Never pass `--fix` or `--comment`.
    If `claude` is missing, not logged in, or fails, use the `code-review` skill (engineering) instead: read the diff
    (`git diff`, `git diff <range>`, or `gh pr diff <url>`) and the code it touches, callers included, and check it against
    that skill. For a large diff, run one read-only `reviewer` subagent per area in parallel and merge their findings.
